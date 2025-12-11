@@ -81,12 +81,5 @@ php artisan db:seed
 php artisan serve --host=0.0.0.0 --port=8000
 ```
 
-## Como documentar / publicar no GitHub (apresentação)
-
-- Este `README.md` é o conteúdo principal que aparecerá na página do repositório.
-- Para a documentação mais detalhada (fluxos, ERD, runbook) use os arquivos em `docs/`.
-- Importe as collections no Postman e exporte um `Run` ou `Environment` para compartilhar com QA ou stakeholders.
-
-
 © 2025 — Sistema de Gerenciamento de Baterias
 
