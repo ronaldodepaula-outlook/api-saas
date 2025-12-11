@@ -87,17 +87,6 @@ php artisan serve --host=0.0.0.0 --port=8000
 - Para a documentação mais detalhada (fluxos, ERD, runbook) use os arquivos em `docs/`.
 - Importe as collections no Postman e exporte um `Run` ou `Environment` para compartilhar com QA ou stakeholders.
 
-## Próximos passos recomendados
-
-1. Gerar ERD visual (`docs/assets/erd-diagram.svg`) usando MySQL Workbench ou `beyondcode/laravel-er-diagram-generator`.
-2. Criar arquivos `.docx` ou Google Docs a partir do Markdown (`docs/*.md`) para apresentação.
-3. Configurar SPF/DKIM para `rdpsolutions.online` (melhora entrega de e-mails).
-
----
-
-Se quiser, eu atualizo a README com screenshots/GIFs (forneça imagens em `docs/assets`), gero o ERD automático e publico um `.docx` pronto para upload no Google Drive.
-
----
 
 © 2025 — Sistema de Gerenciamento de Baterias
 
