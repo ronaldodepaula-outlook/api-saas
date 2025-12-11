@@ -1,0 +1,589 @@
+{
+	"info": {
+		"_postman_id": "674bd5e4-6689-482d-be3e-dfe0af260821",
+		"name": "SaaS Plataforma Completa — SYS",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "6365451",
+		"_collection_link": "https://interstellar-equinox-557729.postman.co/workspace/Team-Workspace~503af8f1-afb0-4897-8456-169a9bfcb896/collection/6365451-674bd5e4-6689-482d-be3e-dfe0af260821?action=share&source=collection_link&creator=6365451"
+	},
+	"item": [
+		{
+			"name": "Auth SYS",
+			"item": [
+				{
+					"name": "Registrar Admin SYS",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Administrador Geral\",\n  \"email\": \"admin@saas.com\",\n  \"senha\": \"123456\",\n  \"perfil\": \"super_admin\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sys/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"register"
+							]
+						},
+						"description": "Cria o primeiro usuário administrador do sistema SaaS."
+					},
+					"response": []
+				},
+				{
+					"name": "Login SYS",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"ronaldo@mslz.com\",\n  \"senha\": \"Senha123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sys/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"login"
+							]
+						},
+						"description": "Realiza login do administrador SaaS e retorna token."
+					},
+					"response": []
+				},
+				{
+					"name": "Alterar Senha SYS",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"senha_atual\": \"123456\",\n  \"nova_senha\": \"654321\",\n  \"nova_senha_confirmation\": \"654321\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sys/alterar-senha",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"alterar-senha"
+							]
+						},
+						"description": "Altera a senha do administrador logado."
+					},
+					"response": []
+				}
+			],
+			"description": "Autenticação do administrador da plataforma SaaS"
+		},
+		{
+			"name": "Dashboard SYS",
+			"item": [
+				{
+					"name": "Dashboard Geral",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/sys/dashboard",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"dashboard"
+							]
+						},
+						"description": "Retorna métricas agregadas da plataforma: empresas ativas, inadimplentes, receita, MRR etc."
+					},
+					"response": []
+				}
+			],
+			"description": "Indicadores gerais da plataforma SaaS"
+		},
+		{
+			"name": "Usuários SYS",
+			"item": [
+				{
+					"name": "Listar Usuários SYS",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/sys/usuarios",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"usuarios"
+							]
+						},
+						"description": "Lista todos os usuários administradores do SaaS. Acesso restrito ao perfil super_admin."
+					},
+					"response": []
+				},
+				{
+					"name": "Bloquear Usuário SYS",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ativo\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sys/usuarios/1/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"usuarios",
+								"1",
+								"status"
+							]
+						},
+						"description": "Define um administrador como inativo (bloqueado)."
+					},
+					"response": []
+				},
+				{
+					"name": "Desbloquear Usuário SYS",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ativo\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sys/usuarios/1/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"usuarios",
+								"1",
+								"status"
+							]
+						},
+						"description": "Reativa um administrador previamente bloqueado."
+					},
+					"response": []
+				}
+			],
+			"description": "Gestão de usuários administrativos do sistema SaaS"
+		},
+		{
+			"name": "Empresas (Clientes SaaS)",
+			"item": [
+				{
+					"name": "Listar Empresas",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/sys/empresas",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"empresas"
+							]
+						},
+						"description": "Lista todas as empresas cadastradas no SaaS."
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Empresa",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"razao_social\": \"Empresa Teste LTDA\",\n  \"nome_fantasia\": \"Loja Teste\",\n  \"cnpj\": \"00.000.000/0000-00\",\n  \"email_contato\": \"contato@empresa.com\",\n  \"telefone\": \"85999990000\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sys/empresas",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"empresas"
+							]
+						},
+						"description": "Cria uma nova empresa cliente do SaaS."
+					},
+					"response": []
+				},
+				{
+					"name": "Visualizar Empresa",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/sys/empresas/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"empresas",
+								"1"
+							]
+						},
+						"description": "Detalhes completos de uma empresa específica, incluindo assinaturas ativas."
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Empresa",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome_fantasia\": \"Loja Teste Atualizada\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sys/empresas/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"empresas",
+								"1"
+							]
+						},
+						"description": "Atualiza dados básicos da empresa."
+					},
+					"response": []
+				},
+				{
+					"name": "Alterar Status da Empresa",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status_conta\": \"inadimplente\",\n  \"motivo\": \"Falta de pagamento\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/sys/empresas/1/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"empresas",
+								"1",
+								"status"
+							]
+						},
+						"description": "Altera o status da conta da empresa (trial, ativa, inadimplente, suspensa, cancelada)."
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Assinaturas da Empresa",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/sys/empresas/1/assinaturas",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"empresas",
+								"1",
+								"assinaturas"
+							]
+						},
+						"description": "Lista as assinaturas de uma empresa (planos, datas, status)."
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Cobranças da Empresa",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/sys/empresas/1/cobrancas",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"empresas",
+								"1",
+								"cobrancas"
+							]
+						},
+						"description": "Lista as cobranças geradas para uma empresa (boletos, faturas etc.)."
+					},
+					"response": []
+				}
+			],
+			"description": "Gestão das empresas que contratam o sistema SaaS"
+		},
+		{
+			"name": "Financeiro SYS",
+			"item": [
+				{
+					"name": "Receita Mensal SaaS",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/sys/financeiro/receita-mensal",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"financeiro",
+								"receita-mensal"
+							]
+						},
+						"description": "Retorna a receita mensal consolidada do SaaS."
+					},
+					"response": []
+				},
+				{
+					"name": "MRR (Monthly Recurring Revenue)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/sys/financeiro/mrr",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"financeiro",
+								"mrr"
+							]
+						},
+						"description": "Retorna o MRR agrupado por plano."
+					},
+					"response": []
+				},
+				{
+					"name": "Churn Rate",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/sys/financeiro/churn",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"financeiro",
+								"churn"
+							]
+						},
+						"description": "Retorna cancelamentos por mês para cálculo de churn."
+					},
+					"response": []
+				},
+				{
+					"name": "Faturamento por Período",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{sys_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/sys/financeiro/faturamento?inicio=2025-01-01&fim=2025-01-31",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sys",
+								"financeiro",
+								"faturamento"
+							],
+							"query": [
+								{
+									"key": "inicio",
+									"value": "2025-01-01"
+								},
+								{
+									"key": "fim",
+									"value": "2025-01-31"
+								}
+							]
+						},
+						"description": "Executa a procedure SP_SYS_FATURAMENTO_PERIODO para um intervalo de datas."
+					},
+					"response": []
+				}
+			],
+			"description": "Visão financeira do SaaS (todas as empresas)"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api"
+		},
+		{
+			"key": "sys_token",
+			"value": ""
+		}
+	]
+}

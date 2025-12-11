@@ -1,0 +1,217 @@
+{
+	"info": {
+		"_postman_id": "728014ed-ffa6-425d-85ac-d5d8897986f5",
+		"name": "SaaS Plataforma Completa — BI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "6365451",
+		"_collection_link": "https://interstellar-equinox-557729.postman.co/workspace/Team-Workspace~503af8f1-afb0-4897-8456-169a9bfcb896/collection/6365451-728014ed-ffa6-425d-85ac-d5d8897986f5?action=share&source=collection_link&creator=6365451"
+	},
+	"item": [
+		{
+			"name": "BI - Dashboard Geral",
+			"item": [
+				{
+					"name": "Dashboard BI Empresa",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{empresa_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bi/dashboard",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bi",
+								"dashboard"
+							]
+						},
+						"description": "Indicadores gerais da empresa: clientes, atendimentos, receber/pagar, receita, despesas, lucro etc."
+					},
+					"response": []
+				}
+			],
+			"description": "Indicadores consolidados da empresa (nível gerencial)"
+		},
+		{
+			"name": "BI - Estoque",
+			"item": [
+				{
+					"name": "Estoque Analítico",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{empresa_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bi/estoque",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bi",
+								"estoque"
+							]
+						},
+						"description": "Retorna dados analíticos de estoque: giro, cobertura, valor de custo/venda, markup, margem etc."
+					},
+					"response": []
+				}
+			],
+			"description": "Relatórios analíticos de estoque"
+		},
+		{
+			"name": "BI - Financeiro",
+			"item": [
+				{
+					"name": "Vendas Mensais",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{empresa_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bi/financeiro/vendas-mensal",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bi",
+								"financeiro",
+								"vendas-mensal"
+							]
+						},
+						"description": "Retorna faturamento mensal (entradas) por período agrupado por mês."
+					},
+					"response": []
+				},
+				{
+					"name": "Despesas Mensais",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{empresa_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bi/financeiro/despesas-mensal",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bi",
+								"financeiro",
+								"despesas-mensal"
+							]
+						},
+						"description": "Retorna despesas mensais agrupadas por mês."
+					},
+					"response": []
+				},
+				{
+					"name": "Lucro Mensal",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{empresa_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bi/financeiro/lucro-mensal",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bi",
+								"financeiro",
+								"lucro-mensal"
+							]
+						},
+						"description": "Retorna lucro (receita - despesas) mensal."
+					},
+					"response": []
+				}
+			],
+			"description": "Relatórios financeiros gerenciais"
+		},
+		{
+			"name": "BI - Vendas / Produtos",
+			"item": [
+				{
+					"name": "Top Produtos Vendidos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{empresa_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/bi/vendas/top-produtos",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"bi",
+								"vendas",
+								"top-produtos"
+							]
+						},
+						"description": "Retorna ranking de produtos mais vendidos (quantidade e faturamento)."
+					},
+					"response": []
+				}
+			],
+			"description": "Performance de vendas por produto"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api"
+		},
+		{
+			"key": "empresa_token",
+			"value": ""
+		}
+	]
+}
