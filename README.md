@@ -2,10 +2,6 @@
 
 API backend do sistema SaaS para varejo: vendas, controle de estoque, garantias, clientes e financeiro.
 
-<p align="center">
-	<a href="https://rdpsolutions.online"><strong>rdpsolutions.online</strong></a>
-</p>
-
 ## Visão rápida
 
 - Linguagem: PHP 8.1
